@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build A Ring Farm | Official Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #ffffff; }
+        
+        .glass {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        /* Floating Animation for Claim Text */
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }
+        .claim-popup {
+            position: absolute;
+            animation: floatUp 1.5s ease-out forwards;
+            pointer-events: none;
+            color: #4ade80;
+            font-weight: 800;
+        }
+
+        /* Smooth Accordion transition */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="selection:bg-purple-500/30">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center font-black italic">B</div>
+                <span class="font-extrabold text-xl tracking-tighter">BARF</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-neutral-400">
+                <a href="#tracker" class="hover:text-white transition">Collection</a>
+                <a href="#calculator" class="hover:text-white transition">Calculator</a>
+                <a href="#wiki" class="hover:text-white transition">Wiki</a>
+                <a href="#updates" class="hover:text-white transition">Updates</a>
+            </div>
+            <a href="https://discord.gg/2FyfbD9eC" target="_blank" class="bg-white text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-neutral-200 transition-all transform hover:scale-105">Join Discord</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Blurred Background Asset -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-purple-950/20 to-neutral-950"></div>
+            <img src="https://tr.rbxcdn.com/180DAY-5c24b09b1d9bdfa44deadb955fd8d2fb/768/432/Image/Webp/noFilter" 
+                 class="w-full h-full object-cover opacity-10 blur-md scale-110">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 relative z-10 items-center">
+            <div class="space-y-8">
+                <h1 class="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-500">
+                    BUILD YOUR <br> <span class="text-purple-500">RING FARM</span>
+                </h1>
+                <p class="text-neutral-400 text-lg max-w-md leading-relaxed">
+                    The ultimate ring-based farming simulator on Roblox. Mutate plants, optimize layout, and scale your income into the quadrillions.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://www.roblox.com/games/107646426076756/Build-A-Ring-Farm" target="_blank" 
+                       class="bg-purple-600 hover:bg-purple-500 px-8 py-4 rounded-2xl font-bold text-lg transition-all transform hover:-translate-y-1 neon-glow">
+                        Play on Roblox
+                    </a>
+                    <a href="https://discord.gg/2FyfbD9eC" target="_blank" 
+                       class="glass hover:bg-white/10 px-8 py-4 rounded-2xl font-bold text-lg transition-all transform hover:-translate-y-1">
+                        Discord Server
+                    </a>
+                </div>
+            </div>
+            <div class="group relative">
+                <div class="absolute inset-0 bg-purple-500/20 blur-3xl rounded-full scale-75 group-hover:scale-100 transition-all duration-700"></div>
+                <img src="https://tr.rbxcdn.com/180DAY-5c24b09b1d9bdfa44deadb955fd8d2fb/768/432/Image/Webp/noFilter" 
+                     class="rounded-3xl shadow-2xl border border-purple-500/20 transform hover:scale-[1.02] transition-all duration-500 relative z-10 hover:shadow-purple-500/10">
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTION TRACKER -->
+    <section id="tracker" class="py-24 bg-neutral-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-2">
+                    <h2 class="text-4xl font-black tracking-tight">Seed Collection Tracker</h2>
+                    <p class="text-neutral-500 font-medium">Tracking: <span id="seedCounter" class="text-purple-400">0</span> / 55 Unique Seeds</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-neutral-900 h-4 rounded-full overflow-hidden border border-white/5">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-purple-600 to-fuchsia-500 w-0 transition-all duration-1000 ease-out"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="rarityGrid">
+                <!-- Rarity Cards via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- INCOME CALCULATOR -->
+    <section id="calculator" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <h2 class="text-4xl font-black">Profit Engine</h2>
+                <p class="text-neutral-400">Select your farm parameters to estimate harvest yields instantly.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-neutral-500">Ring Tier</label>
+                        <select id="ringTier" class="glass p-4 rounded-xl outline-none focus:border-purple-500 transition">
+                            <option value="7">Base Ring (x7)</option>
+                            <option value="13">Middle Ring (x13)</option>
+                            <option value="19" selected>Outer Ring (x19)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-neutral-500">Mutation Multiplier</label>
+                        <select id="mutationMult" class="glass p-4 rounded-xl outline-none focus:border-purple-500 transition">
+                            <option value="1">None (1x)</option>
+                            <option value="1.35">Wet (1.35x)</option>
+                            <option value="1.75">Frozen (1.75x)</option>
+                            <option value="2">Autumn (2x)</option>
+                            <option value="2.25">Void (2.25x)</option>
+                            <option value="3">Radioactive (3x)</option>
+                            <option value="3.25">Alien (3.25x)</option>
+                            <option value="4">Trucker Spray (4x)</option>
+                            <option value="5">Rainbow (5x)</option>
+                            <option value="6.5" selected>Honeycomb (6.5x)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-neutral-500">Plant Count</label>
+                        <input type="number" id="plantCount" value="20" class="glass p-4 rounded-xl outline-none focus:border-purple-500 transition">
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-12 rounded-[2.5rem] text-center space-y-4 relative">
+                <div class="absolute inset-0 bg-purple-500/5 rounded-[2.5rem]"></div>
+                <h3 class="text-neutral-500 font-bold uppercase text-sm tracking-widest">Estimated Income</h3>
+                <div id="calcOutput" class="text-7xl font-black tracking-tighter text-purple-400 transition-all duration-300">$0</div>
+                <p class="text-neutral-500 text-sm">Calculated per Harvest cycle</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFLINE SIMULATOR -->
+    <section class="py-24 bg-neutral-900/50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass p-10 rounded-3xl relative overflow-hidden text-center space-y-8">
+                <div class="flex justify-between items-center px-4">
+                    <span class="text-sm font-bold text-neutral-500 uppercase tracking-widest">Offline Dashboard</span>
+                    <span id="offlineTimer" class="font-mono text-xl text-purple-400">00:00</span>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 id="offlineCash" class="text-6xl font-black tracking-tighter">$0.00</h2>
+                    <p class="text-neutral-500">Capped at 12 minutes accumulation</p>
+                </div>
+
+                <div id="offlineContainer" class="relative">
+                    <button onclick="claimEarnings(event)" class="w-full py-5 bg-white text-black font-black rounded-2xl hover:bg-neutral-200 transition-all active:scale-95 shadow-xl">
+                        CLAIM OFFLINE EARNINGS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="wiki" class="py-24">
+        <div class="max-w-3xl mx-auto px-6 space-y-12">
+            <h2 class="text-4xl font-black text-center">Farmer's Wiki</h2>
+            <div class="space-y-4" id="faqContainer">
+                <!-- FAQ Items loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATES & PROMO -->
+    <section id="updates" class="py-24 bg-neutral-950">
+        <div class="max-w-7xl mx-auto px-6 space-y-16">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-black italic">ACTIVE PROMO CODES</h3>
+                    <div class="grid grid-cols-2 gap-4" id="promoCodes">
+                        <!-- Code Badges via JS -->
+                    </div>
+                </div>
+                <div class="bg-purple-600/10 border border-purple-500/20 p-10 rounded-3xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-600 px-3 py-1 rounded text-xs font-black">NEW</span>
+                        <h3 class="text-2xl font-black">UPDATE 2</h3>
+                    </div>
+                    <ul class="text-neutral-400 space-y-2 list-disc list-inside">
+                        <li>15+ New Unique Seeds</li>
+                        <li>Friend O Tron Mechanics</li>
+                        <li>Horned Melon Integration</li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm font-bold">
+                        ⚠️ Trading is NOT being added anytime soon.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/5 text-neutral-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-neutral-800 rounded font-black text-[10px] flex items-center justify-center">B</div>
+                <span class="text-sm font-bold uppercase tracking-widest">Build A Ring Farm 2024</span>
+            </div>
+            <div class="flex gap-8 text-sm font-semibold">
+                <a href="https://buildaring.xyz/" target="_blank" class="hover:text-white transition">Wiki Site</a>
+                <a href="https://discord.gg/2FyfbD9eC" target="_blank" class="hover:text-white transition">Discord</a>
+                <a href="https://www.roblox.com/games/107646426076756/Build-A-Ring-Farm" class="hover:text-white transition">Roblox Page</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. COLLECTION TRACKER ---
+        const rarities = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Secret", "Prismatic", "Divine", "Exotic", "Transcended"];
+        const rarityGrid = document.getElementById('rarityGrid');
+        const seedCounter = document.getElementById('seedCounter');
+        const progressBar = document.getElementById('progressBar');
+        let selectedCount = 0;
+
+        rarities.forEach((r, i) => {
+            const card = document.createElement('div');
+            card.className = 'glass p-6 rounded-2xl cursor-pointer transition-all hover:border-purple-500/50 group select-none relative overflow-hidden';
+            card.innerHTML = `
+                <div class="absolute top-2 right-2 opacity-0 group-active:opacity-100 transition-opacity">✅</div>
+                <div class="text-xs font-black text-neutral-500 uppercase tracking-tighter mb-1">${r}</div>
+                <div class="w-full h-1 bg-neutral-800 rounded-full group-[.checked]:bg-purple-500 transition-colors"></div>
+            `;
+            card.onclick = () => {
+                card.classList.toggle('checked');
+                card.classList.toggle('bg-purple-500/10');
+                card.classList.toggle('border-purple-500/40');
+                
+                const isChecked = card.classList.contains('checked');
+                selectedCount += isChecked ? 5.5 : -5.5; // Simulating seed count per rarity tier
+                
+                const current = Math.min(55, Math.max(0, Math.round(selectedCount)));
+                seedCounter.innerText = current;
+                progressBar.style.width = (current / 55 * 100) + '%';
+            };
+            rarityGrid.appendChild(card);
+        });
+
+        // --- 2. INCOME CALCULATOR ---
+        const inputs = ['ringTier', 'mutationMult', 'plantCount'];
+        const calcOutput = document.getElementById('calcOutput');
+
+        function updateCalc() {
+            const tier = parseFloat(document.getElementById('ringTier').value);
+            const mult = parseFloat(document.getElementById('mutationMult').value);
+            const count = parseInt(document.getElementById('plantCount').value) || 0;
+            
+            const baseValue = 500; // Arbitrary base value for logic
+            const result = baseValue * tier * mult * count;
+            
+            calcOutput.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                calcOutput.innerText = '$' + Math.floor(result).toLocaleString();
+                calcOutput.style.transform = 'scale(1)';
+            }, 50);
+        }
+
+        inputs.forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+        updateCalc();
+
+        // --- 3. OFFLINE SIMULATOR ---
+        let offlineSeconds = 0;
+        let offlineCashValue = 0;
+        const timerEl = document.getElementById('offlineTimer');
+        const cashEl = document.getElementById('offlineCash');
+
+        setInterval(() => {
+            if (offlineSeconds < 720) { // 12 mins max
+                offlineSeconds++;
+                offlineCashValue += 1.39; // Simulation earning rate
+                
+                const mins = Math.floor(offlineSeconds / 60).toString().padStart(2, '0');
+                const secs = (offlineSeconds % 60).toString().padStart(2, '0');
+                timerEl.innerText = `${mins}:${secs}`;
+                cashEl.innerText = '$' + offlineCashValue.toLocaleString(undefined, {minimumFractionDigits: 2});
+            }
+        }, 1000);
+
+        function claimEarnings(e) {
+            if (offlineSeconds === 0) return;
+            
+            const rect = e.target.getBoundingClientRect();
+            const popup = document.createElement('div');
+            popup.className = 'claim-popup';
+            popup.innerText = `+$${offlineCashValue.toLocaleString()} CLAIMED!`;
+            popup.style.left = `50%`;
+            popup.style.transform = `translateX(-50%)`;
+            popup.style.top = `-20px`;
+            
+            document.getElementById('offlineContainer').appendChild(popup);
+            setTimeout(() => popup.remove(), 1500);
+
+            offlineSeconds = 0;
+            offlineCashValue = 0;
+            timerEl.innerText = "00:00";
+            cashEl.innerText = "$0.00";
+        }
+
+        // --- 4. FAQ ACCORDION ---
+        const faqs = [
+            { q: "How many total seeds are there?", a: "There are currently 55 unique seeds to collect across all rarity tiers." },
+            { q: "What are Mutation Events?", a: "These are weather cycles (1-3 rolls) that apply specific mutation chances to every plant on your farm simultaneously." },
+            { q: "Money Multipliers Pricing?", a: "2x (5 Robux), 4x (49 Robux), 8x (249 Robux), 12x (999 Robux)." },
+            { q: "Saw Yield & Sprinkler Power?", a: "Saw Yield increases how many seeds you harvest per triangle. Sprinkler Power automates the process and slashes grow times." }
+        ];
+
+        const faqContainer = document.getElementById('faqContainer');
+        faqs.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'faq-item glass rounded-2xl overflow-hidden cursor-pointer';
+            div.innerHTML = `
+                <div class="p-6 flex justify-between items-center">
+                    <span class="font-bold text-lg">${item.q}</span>
+                    <span class="faq-icon transition-transform duration-300">▼</span>
+                </div>
+                <div class="faq-content bg-white/5">
+                    <p class="p-6 text-neutral-400 font-medium">${item.a}</p>
+                </div>
+            `;
+            div.onclick = () => {
+                div.classList.toggle('active');
+            };
+            faqContainer.appendChild(div);
+        });
+
+        // --- 5. PROMO CODES ---
+        const codes = ["100KVISITS", "2KLIKES", "UPDATE1", "UPDATE2", "THANKYOU", "BARF:3"];
+        const promoDiv = document.getElementById('promoCodes');
+
+        codes.forEach(code => {
+            const btn = document.createElement('button');
+            btn.className = 'glass p-4 rounded-xl text-sm font-black tracking-widest hover:border-purple-500 transition-all active:scale-95';
+            btn.innerText = code;
+            btn.onclick = () => {
+                navigator.clipboard.writeText(code);
+                const original = btn.innerText;
+                btn.innerText = "COPIED!";
+                btn.classList.add('text-green-400');
+                setTimeout(() => {
+                    btn.innerText = original;
+                    btn.classList.remove('text-green-400');
+                }, 2000);
+            };
+            promoDiv.appendChild(btn);
+        });
+    </script>
+</body>
+</html>
